@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E6B66">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ماليتي">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>لوحة المتابعة المالية</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar">
+  <div class="brand">لوحة المتابعة المالية</div>
+  <div class="tools">
+    <button class="ib" id="zoomOut" aria-label="تصغير">−</button>
+    <button class="ib" id="zoomIn" aria-label="تكبير">+</button>
+    <button class="ib" id="detailBtn" aria-pressed="false" title="إظهار الأعمدة والصفوف المخفية">تفاصيل</button>
+    <button class="ib" id="menuBtn" aria-label="القائمة">☰</button>
+  </div>
+</header>
+<nav class="tabs" id="tabs" role="tablist"></nav>
+<div id="notice" class="notice hidden"></div>
+<main id="view" class="view"><div class="loading" id="loading">جارٍ تحميل اللوحة وحساب الأرقام…</div></main>
+<button class="fab" id="fab" aria-label="تسجيل حركة">+ حركة</button>
+
+<div class="sheet hidden" id="editor" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+  <div class="panel">
+    <div class="ph"><b id="edTitle"></b><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <div class="sub" id="edSub"></div>
+    <div id="edField"></div>
+    <div class="err" id="edErr"></div>
+    <div class="row"><button class="btn" id="edSave">حفظ</button><button class="btn ghost" id="edClear">مسح الخلية</button></div>
+  </div>
+</div>
+
+<div class="sheet hidden" id="adder" role="dialog" aria-modal="true" aria-labelledby="adTitle">
+  <div class="panel">
+    <div class="ph"><b id="adTitle">تسجيل حركة</b><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <form id="adForm" novalidate></form>
+    <div class="err" id="adErr"></div>
+    <div class="row"><button class="btn" id="adSave" type="button">حفظ الحركة</button></div>
+  </div>
+</div>
+
+<div class="sheet hidden" id="menu" role="dialog" aria-modal="true" aria-labelledby="mnTitle">
+  <div class="panel">
+    <div class="ph"><b id="mnTitle">البيانات والنسخ الاحتياطي</b><button class="x" data-close aria-label="إغلاق">✕</button></div>
+    <p class="sub" id="mnInfo"></p>
+    <button class="btn" id="mBackup">تنزيل نسخة احتياطية</button>
+    <label class="btn ghost file">استرجاع نسخة احتياطية<input type="file" id="mRestore" accept=".json,application/json"></label>
+    <label class="btn ghost file">استيراد بياناتي من ملف Excel<input type="file" id="mImport" accept=".xlsx"></label>
+    <button class="btn ghost" id="mExportTx">تنزيل الحركات كملف Excel</button>
+    <button class="btn danger" id="mReset">مسح كل بياناتي والرجوع للقالب</button>
+    <div class="row hidden" id="mResetConfirm"><button class="btn danger" id="mResetYes">تأكيد المسح</button><button class="btn ghost" id="mResetNo">رجوع</button></div>
+    <div class="err" id="mErr"></div>
+    <p class="sub">بياناتك محفوظة على هذا الجهاز وهذا المتصفح بس، ومفيش أي سيرفر بيستقبلها. خُد نسخة احتياطية بانتظام، وانقلها للجهاز التاني باستخدام «استرجاع».</p>
+  </div>
+</div>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
